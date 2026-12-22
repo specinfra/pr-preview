@@ -188,6 +188,7 @@ Set these in the Console, under the application's **Environment variables** pane
 - `GITHUB_INTEGRATION_ID` — GitHub App ID (used to sign JWTs)
 - `GITHUB_INTEGRATION_KEY` — GitHub App private key (PEM contents, including BEGIN/END lines)
 - `GITHUB_TOKEN` — GitHub API token used as a fallback for unauthenticated calls
+- `GITHUB_BOT_LOGIN` — optional; GitHub login of the App's bot account (e.g. `w3c-pr-preview[bot]`), used to ignore `pull_request` `edited` webhooks triggered by PR Preview's own updates (defaults to `pr-preview[bot]`)
 
 ### AWS credentials for the default S3 bucket (required)
 
