@@ -13,7 +13,8 @@ const createApp = require("./lib/app"),
 var config = {
     githubSecret: process.env.GITHUB_SECRET,
     port: process.env.PORT || 5000,
-    nodeEnv: process.env.NODE_ENV
+    nodeEnv: process.env.NODE_ENV,
+    botLogin: process.env.GITHUB_BOT_LOGIN
 };
 
 const controller = new Controller({ logger });

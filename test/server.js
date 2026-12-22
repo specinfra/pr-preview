@@ -196,10 +196,10 @@ suite('Server signature verification', () => {
 
 suite('Server webhook logging', () => {
     // What each record says: [pr or event, action, status, reason, msg].
-    const appWithLog = () => {
+    const appWithLog = (configOverrides) => {
         const log = memoryLogger();
         const controller = new Controller({ logger: log });
-        const app = createApp(controller, { githubSecret: 'x', nodeEnv: 'development' }, log);
+        const app = createApp(controller, Object.assign({ githubSecret: 'x', nodeEnv: 'development' }, configOverrides), log);
         const lines = () => log.records().map(r => [r.pr || r.event, r.action, r.status, r.reason, r.msg]);
         return { app, lines, controller };
     };
@@ -222,6 +222,14 @@ suite('Server webhook logging', () => {
     test('names an event triggered by its own update', (done) => {
         const { app, lines } = appWithLog();
         request(app).post('/github-hook').send(prPayload('edited', 'pr-preview[bot]')).expect(200).end(err => {
+            assert.deepEqual(lines(), [['https://github.com/test/repo/pull/123', 'edited', 'ignored', 'triggered by our own update', 'ignored (triggered by our own update)']]);
+            done(err);
+        });
+    });
+
+    test('ignores updates from a custom configured botLogin', (done) => {
+        const { app, lines } = appWithLog({ botLogin: 'w3c-pr-preview[bot]' });
+        request(app).post('/github-hook').send(prPayload('edited', 'w3c-pr-preview[bot]')).expect(200).end(err => {
             assert.deepEqual(lines(), [['https://github.com/test/repo/pull/123', 'edited', 'ignored', 'triggered by our own update', 'ignored (triggered by our own update)']]);
             done(err);
         });
